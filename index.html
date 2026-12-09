@@ -27,6 +27,7 @@
       overflow-x: hidden;
     }
 
+    /* OPENING COVER */
     .cover {
       min-height: 100vh;
       display: flex;
@@ -91,6 +92,7 @@
       text-align: center;
     }
 
+    /* INTRODUCTION */
     .intro {
       background: #fff8f0;
     }
@@ -128,6 +130,7 @@
       margin: 20px 0;
     }
 
+    /* COUNTDOWN */
     .countdown-section {
       background: #80564b;
       color: white;
@@ -168,6 +171,7 @@
       letter-spacing: 2px;
     }
 
+    /* EVENTS */
     .events-section {
       background:
         linear-gradient(rgba(255,248,240,.94), rgba(255,248,240,.94)),
@@ -223,6 +227,7 @@
       color: #765b50;
     }
 
+    /* VENUE DETAILS */
     .venue-info {
       margin-top: 20px;
       padding: 16px 12px;
@@ -268,6 +273,7 @@
       margin-top: 15px;
     }
 
+    /* SURPRISE */
     .surprise-section {
       background: #f2e3d5;
     }
@@ -307,6 +313,7 @@
       animation: fadeUp 1s ease;
     }
 
+    /* FOOTER */
     footer {
       padding: 55px 20px;
       text-align: center;
@@ -327,6 +334,30 @@
       line-height: 2;
     }
 
+    /* FLOATING MUSIC BUTTON */
+    #musicButton {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      z-index: 1000;
+      background: #80564b;
+      color: white;
+      border: 1px solid #d9ad82;
+      padding: 13px 20px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,.2);
+      transition: .3s;
+    }
+
+    #musicButton:hover {
+      background: #a66b45;
+      transform: scale(1.05);
+    }
+
+    /* FALLING FLOWERS */
     .petal {
       position: fixed;
       top: -30px;
@@ -354,6 +385,7 @@
       }
     }
 
+    /* MOBILE RESPONSIVENESS */
     @media(max-width: 650px) {
       section {
         padding: 65px 18px;
@@ -390,6 +422,12 @@
       .surprise-section h2 {
         font-size: 35px;
       }
+
+      #musicButton {
+        bottom: 15px;
+        right: 12px;
+        padding: 11px 16px;
+      }
     }
   </style>
 </head>
@@ -402,6 +440,7 @@
       <h3>YOU ARE CORDIALLY INVITED TO CELEBRATE</h3>
       <h1>Antra & Udit</h1>
       <p>Two hearts, two families, one beautiful forever</p>
+
       <button class="open-btn" onclick="openInvitation()">
         OPEN YOUR INVITATION ♡
       </button>
@@ -429,6 +468,7 @@
 
     <div class="divider">♡</div>
     <p class="small-heading">Save the dates</p>
+
     <h2 style="font-family:'Cormorant Garamond';font-size:32px;">
       January – February 2027
     </h2>
@@ -448,14 +488,17 @@
         <span id="days">00</span>
         <small>DAYS</small>
       </div>
+
       <div class="time-box">
         <span id="hours">00</span>
         <small>HOURS</small>
       </div>
+
       <div class="time-box">
         <span id="minutes">00</span>
         <small>MINUTES</small>
       </div>
+
       <div class="time-box">
         <span id="seconds">00</span>
         <small>SECONDS</small>
@@ -463,7 +506,7 @@
     </div>
   </section>
 
-  <!-- EVENTS -->
+  <!-- WEDDING EVENTS -->
   <section class="events-section">
     <div class="small-heading">The celebrations</div>
     <h2>Our Wedding Events</h2>
@@ -484,6 +527,7 @@
 
         <div class="venue-info">
           <p class="venue-name">📍 Milan Vatika</p>
+
           <p class="venue-address">
             Sector 11, Faridabad,<br>
             Haryana, India.
@@ -510,12 +554,8 @@
 
         <div class="venue-info">
           <p class="venue-name">📍 Venue details</p>
-          <p class="venue-address">
-            To be announced
-          </p>
-          <p class="venue-tba">
-            Location details coming soon.
-          </p>
+          <p class="venue-address">To be announced</p>
+          <p class="venue-tba">Location details coming soon.</p>
         </div>
       </div>
 
@@ -532,12 +572,8 @@
 
         <div class="venue-info">
           <p class="venue-name">📍 Venue details</p>
-          <p class="venue-address">
-            To be announced
-          </p>
-          <p class="venue-tba">
-            Location details coming soon.
-          </p>
+          <p class="venue-address">To be announced</p>
+          <p class="venue-tba">Location details coming soon.</p>
         </div>
       </div>
 
@@ -556,6 +592,7 @@
           <p class="venue-name">
             📍 Grand Ambience by The Big Orchid
           </p>
+
           <p class="venue-address">
             Faridabad, Haryana, India.
           </p>
@@ -603,9 +640,45 @@
     <div style="font-size:25px;margin-top:15px;">♡ ❀ ♡</div>
   </footer>
 
+  <!-- BACKGROUND MUSIC -->
+  <audio id="weddingMusic" loop preload="none">
+    <source src="NICOLE%20KIDMAN%20-%20ADE%CC%81LA.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FLOATING MUSIC CONTROL -->
+  <button id="musicButton" onclick="toggleMusic()">
+    ♫ Play Music
+  </button>
+
   <script>
-    // OPEN INVITATION
+
+    // WEDDING MUSIC CONTROLS
+    const weddingMusic = document.getElementById("weddingMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    async function playMusic() {
+      try {
+        await weddingMusic.play();
+        musicButton.innerHTML = "♫ Pause Music";
+      } catch (error) {
+        musicButton.innerHTML = "♫ Play Music";
+        console.log("Music could not start:", error);
+      }
+    }
+
+    function toggleMusic() {
+      if (weddingMusic.paused) {
+        playMusic();
+      } else {
+        weddingMusic.pause();
+        musicButton.innerHTML = "♫ Play Music";
+      }
+    }
+
+    // OPEN INVITATION AND START MUSIC
     function openInvitation() {
+      playMusic();
+
       document.getElementById('invitation').scrollIntoView({
         behavior: 'smooth'
       });
@@ -654,6 +727,7 @@
     function createPetal() {
       const petal = document.createElement('div');
       petal.className = 'petal';
+
       petal.textContent = ['🌸', '🌼', '✨', '❀'][
         Math.floor(Math.random() * 4)
       ];
@@ -668,14 +742,8 @@
     }
 
     setInterval(createPetal, 700);
-  </script>
-  <audio id="weddingMusic" loop preload="none">
-  <source src="NICOLE KIDMAN - ADÉLA.mp3" type="audio/mpeg">
-</audio>
 
-<button id="musicButton" onclick="toggleMusic()">
-  ♫ Play Music
-</button>
+  </script>
 
 </body>
 </html>
